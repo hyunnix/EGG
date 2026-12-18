@@ -1,0 +1,49 @@
+.artwork {
+  width: min(100%, 31.25rem);
+  aspect-ratio: 480 / 428;
+  margin-inline: auto;
+  pointer-events: none;
+}
+.artwork svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.eg-object { transform-box: fill-box; transform-origin: center; animation: eg-breathe 5s ease-in-out infinite; }
+[data-egg-stage="resonating"] .eg-object { animation-duration: 3.8s; }
+.eg-doll { transform-box: fill-box; transform-origin: center bottom; animation: eg-sway 5s ease-in-out infinite; }
+.eg-resonance { animation: eg-shimmer 3s ease-in-out infinite; }
+@keyframes eg-sway { 50% { transform: rotate(-1deg) translateY(-1px); } }
+@keyframes eg-shimmer { 50% { opacity: .58; } }
+@keyframes eg-breathe { 50% { transform: translateY(-2px) rotate(.7deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .artwork *, .artwork *::after { animation: none !important; }
+}
+
+#scene.listening .eg-object {animation:eg-nod .23s ease-out both}
+@keyframes eg-nod {
+  34% {transform:translateY(-7px) rotate(-5deg)}
+  72% {transform:translateY(1px) rotate(1.8deg)}
+  100% {transform:none}
+}
+
+.artwork {position:relative}
+.eg-fissure {stroke-dasharray:1 1}
+@media (prefers-reduced-motion:no-preference){
+  [data-stage=awakening] .bubble {animation:egg-voice 1.9s ease both}
+  [data-egg-stage=hatching] .eg-object {animation:tremble .18s .72s ease-in-out 6}
+  .eg-fissure {animation:split .22s var(--beat) ease-out both}
+  [data-egg-stage=hatching]::after,.unveiled .artwork::after {
+    content:"";position:absolute;inset:10% 19% 8%;border-radius:50%;
+    background:var(--paper);box-shadow:0 0 23px 10px var(--paper);
+    animation:paper .31s 1.57s ease-in both;
+  }
+  .unveiled .artwork::after {animation:paper .31s ease-in reverse both}
+}
+@keyframes egg-voice {0%,7%,100%{opacity:0} 16%,85%{opacity:1}}
+@keyframes tremble {25%{transform:rotate(-2.5deg) translateY(-2px)} 75%{transform:rotate(2.5deg)}}
+@keyframes split {from{stroke-dashoffset:1;opacity:0} 5%{opacity:1} to{stroke-dashoffset:0}}
+@keyframes paper {from{opacity:0} to{opacity:1}}
+
+[data-action=greet] {
+  position:absolute;left:32%;top:33%;width:26%;height:51%;
+  pointer-events:auto;background:transparent;border:0;border-radius:45%;
+}
+.greeting .eg-eyes {transform-box:fill-box;transform-origin:center;animation:blink .36s ease}
+@keyframes blink {35%,53% {transform:scaleY(.07)}}
